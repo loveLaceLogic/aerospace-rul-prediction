@@ -1,6 +1,8 @@
 name: aerospace-rul
 channels:
-  - defaults
+  - conda-forge
 dependencies:
   - python=3.11
-prefix: /opt/miniconda3/envs/aerospace-rul
+  - pip
+  - pip:
+      - -r requirements.txt

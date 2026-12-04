@@ -15,7 +15,8 @@ Predictive maintenance platform that estimates aircraft engine Remaining Useful 
 # ⭐ Project Highlights
 
 - ✈️ Trained predictive maintenance models using NASA's C-MAPSS turbofan engine dataset
-- 🤖 Supports five prediction models (LSTM, GRU, SimpleRNN, Random Forest, Linear Regression)
+- 🤖 Compares five prediction models (LSTM, GRU, SimpleRNN, Random Forest, Linear Regression) on NASA's held-out test set
+- 🏆 Best model: GRU, test RMSE 15.22 cycles on FD001
 - ⚙️ Developed a Spring Boot REST API for maintenance predictions
 - 📊 Built an interactive Streamlit dashboard for model comparison
 - 🔧 Generates priority-based maintenance recommendations
@@ -68,6 +69,49 @@ Dataset includes:
 - Simulated degradation patterns
 
 This dataset is widely used for predictive maintenance and Remaining Useful Life (RUL) forecasting research.
+
+This project uses the **FD001** subset: 100 training engines and 100 test engines, one operating condition, one fault mode (HPC degradation).
+
+---
+
+# 🧪 Methodology
+
+- **Input:** the most recent 30 cycles of 3 operational settings + 21 sensors
+- **Target:** RUL in cycles, capped at 130 (standard for C-MAPSS: early-life degradation is not observable)
+- **Validation:** split **by engine** (80 train / 20 validation), so no engine appears on both sides
+- **Scaling:** fitted on training engines only, then reused for validation, test and inference
+- **Test:** each of the 100 test engines' last 30 cycles, compared with NASA's `RUL_FD001.txt`
+- **Metrics:** RMSE (cycles) and the asymmetric NASA/PHM08 score, which penalises late predictions more than early ones
+
+---
+
+# 📊 Results
+
+FD001 test set, 100 engines. Lower is better.
+
+| Model | Validation RMSE | Test RMSE | NASA Score | Late by >20 cycles |
+|-------|-----------------|-----------|------------|--------------------|
+| GRU | 14.25 | **15.22** | 517.9 | **7 / 100** |
+| LinearRegression | 19.08 | 16.02 | **466.2** | 14 / 100 |
+| SimpleRNN | 15.27 | 16.19 | 522.0 | 12 / 100 |
+| RandomForest | 18.42 | 17.18 | 753.7 | 18 / 100 |
+| LSTM | 16.61 | 17.21 | 523.3 | 20 / 100 |
+
+**Takeaways**
+
+- **GRU** has the lowest test RMSE (15.22 cycles) and the fewest dangerously late predictions (7 of 100 engines).
+- **Linear Regression** is within 1 cycle of the best RMSE and has the best NASA score, so the deep models add only a modest gain on FD001.
+- **RMSE alone hides risk:** the LSTM and GRU differ by 2 cycles in RMSE, but the LSTM overestimates remaining life by more than 20 cycles on nearly three times as many engines. For maintenance, a late prediction is the costly kind of error.
+
+**Maintenance priority rules** (defined once in `src/maintenance.py`):
+
+| Predicted RUL | Priority | Action |
+|---------------|----------|--------|
+| < 30 cycles | HIGH | Immediate maintenance required |
+| 30–74 cycles | MEDIUM | Schedule maintenance soon |
+| ≥ 75 cycles | LOW | Continue monitoring |
+
+**Known limitations:** predictions are point estimates with no uncertainty interval; the model is trained on a single operating condition (FD001) and should not be trusted on FD002–FD004 without retraining; alert thresholds are illustrative, not derived from maintenance cost data.
 
 ---
 
@@ -125,7 +169,7 @@ flowchart TD
 - Interactive dashboard
 - REST API integration
 - JSON maintenance alert generation
-- Real-time prediction workflow
+- Batch prediction workflow (one alert per engine)
 - Model comparison dashboard
 
 ---
@@ -149,10 +193,12 @@ The dashboard allows side-by-side comparison of multiple machine learning and de
 ```json
 {
   "asset_id": "ENGINE_1",
-  "predicted_rul": 129.75,
+  "cycles_observed": 31,
+  "predicted_rul": 112.4,
   "maintenance_type": "Predictive",
   "priority": "LOW",
-  "recommended_action": "Continue monitoring"
+  "recommended_action": "Continue monitoring",
+  "model": "LSTM"
 }
 ```
 
@@ -222,7 +268,35 @@ conda activate aerospace-rul
 ## Train Models
 
 ```bash
-python -m scripts.train
+python -m scripts.train                # all five models
+python -m scripts.train --model LSTM   # or just one
+```
+
+---
+
+## Evaluate on the Test Set
+
+```bash
+python -m scripts.evaluate
+```
+
+---
+
+## Generate Maintenance Alerts
+
+```bash
+python -m src.infer_and_generate_workorders --model LSTM
+```
+
+---
+
+## Start the API
+
+In a new terminal with the environment activated:
+
+```bash
+cd backend/rul-api
+./mvnw spring-boot:run
 ```
 
 ---
@@ -241,5 +315,6 @@ streamlit run dashboard/app.py
 - Add XGBoost and LightGBM prediction models
 - Integrate live maintenance scheduling
 - Containerize using Docker
+- Add prediction uncertainty (e.g. MC dropout or quantile regression)
 - Add CI/CD with GitHub Actions
 - Support additional NASA C-MAPSS datasets

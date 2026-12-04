@@ -1,0 +1,36 @@
+{
+  "dataset": "FD001 test set (100 engines)",
+  "true_rul_capped_at": 130,
+  "results": {
+    "LSTM": {
+      "test_rmse": 17.21,
+      "test_nasa_score": 523.3,
+      "validation_rmse": 16.61,
+      "late_predictions_over_20_cycles": 20
+    },
+    "GRU": {
+      "test_rmse": 15.22,
+      "test_nasa_score": 517.9,
+      "validation_rmse": 14.25,
+      "late_predictions_over_20_cycles": 7
+    },
+    "SimpleRNN": {
+      "test_rmse": 16.19,
+      "test_nasa_score": 522.0,
+      "validation_rmse": 15.27,
+      "late_predictions_over_20_cycles": 12
+    },
+    "RandomForest": {
+      "test_rmse": 17.18,
+      "test_nasa_score": 753.7,
+      "validation_rmse": 18.42,
+      "late_predictions_over_20_cycles": 18
+    },
+    "LinearRegression": {
+      "test_rmse": 16.02,
+      "test_nasa_score": 466.2,
+      "validation_rmse": 19.08,
+      "late_predictions_over_20_cycles": 14
+    }
+  }
+}

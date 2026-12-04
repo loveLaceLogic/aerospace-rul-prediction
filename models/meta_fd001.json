@@ -1,4 +1,5 @@
 {
+  "dataset": "FD001",
   "seq_len": 30,
   "rul_cap": 130,
   "feature_cols": [
@@ -27,9 +28,16 @@
     "s20",
     "s21"
   ],
+  "split": "by engine, 20% of engines held out, seed 42",
+  "epochs": 30,
   "batch_size": 128,
-  "epochs": 10,
   "learning_rate": 0.001,
-  "model_file": "lstm_rul_fd001.pt",
-  "scaler_file": "scaler_fd001.joblib"
+  "scaler_file": "scaler_fd001.joblib",
+  "validation_rmse": {
+    "LSTM": 16.61,
+    "GRU": 14.25,
+    "SimpleRNN": 15.27,
+    "RandomForest": 18.42,
+    "LinearRegression": 19.08
+  }
 }

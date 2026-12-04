@@ -1,5 +1,6 @@
 package com.lovelacelogic.rul_api.controller;
 
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -20,7 +21,7 @@ public class RulController {
         return "Aerospace RUL API is running.";
     }
 
-    @GetMapping("/api/rul/predict")
+    @GetMapping(value = "/api/rul/predict", produces = MediaType.APPLICATION_JSON_VALUE)
     public String predict(
             @RequestParam(defaultValue = "LSTM") String model
     ) {

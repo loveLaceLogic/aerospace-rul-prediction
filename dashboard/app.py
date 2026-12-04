@@ -54,7 +54,7 @@ if st.button("Run Prediction"):
 
 if st.session_state.data is not None:
 
-    data = st.session_state.data
+    data = st.session_state.data.sort_values("predicted_rul")
 
     st.success(
         f"{model_choice} prediction completed."
@@ -89,7 +89,7 @@ if st.session_state.data is not None:
     col1, col2, col3, col4 = st.columns(4)
 
     col1.metric(
-        "Total Predictions",
+        "Engines Assessed",
         f"{total_engines:,}"
     )
 
@@ -150,6 +150,8 @@ if st.session_state.data is not None:
             "priority": "Priority",
             "recommended_action": "Recommended Action",
             "timestamp": "Timestamp",
+            "cycles_observed": "Cycles Observed",
+            "model": "Model",
         }
     )
 
