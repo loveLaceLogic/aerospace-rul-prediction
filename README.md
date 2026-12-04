@@ -164,7 +164,12 @@ The dashboard allows side-by-side comparison of multiple machine learning and de
 
 Interactive Streamlit dashboard allowing users to select prediction models, generate Remaining Useful Life (RUL) forecasts, review fleet metrics, and visualize maintenance priorities.
 
-<img width="1200" alt="Interactive Dashboard" src="images/interactive-dashboard.png">
+<img width="1470" height="956" alt="RandomForest" src="https://github.com/user-attachments/assets/a68bda91-d9ed-4e51-a611-22f640bdf9cb" />
+<img width="1470" height="956" alt="LinearRegression" src="https://github.com/user-attachments/assets/3979db42-2790-40f2-b825-66227f200456" />
+<img width="1470" height="956" alt="SimpleRnn" src="https://github.com/user-attachments/assets/24ba0372-a840-41d8-98d0-1fe5bc3b21c8" />
+<img width="1470" height="956" alt="GRU" src="https://github.com/user-attachments/assets/10073ddb-78f5-4625-9636-b52c1c15923f" />
+<img width="1470" height="956" alt="LSTM" src="https://github.com/user-attachments/assets/2db884bf-f64a-4af4-a197-e6ca9ae633cf" />
+
 
 
 ---
@@ -173,7 +178,8 @@ Interactive Streamlit dashboard allowing users to select prediction models, gene
 
 Displays predicted Remaining Useful Life (RUL), maintenance priorities, recommended maintenance actions, and timestamped prediction results.
 
-<img width="1200" alt="Fleet Predictions" src="images/fleet-predictions.png">
+<img width="1470" height="956" alt="LSTM" src="https://github.com/user-attachments/assets/dc55b4a5-6353-4031-baee-05b20c2d24f0" />
+
 
 ---
 
@@ -182,7 +188,8 @@ Displays predicted Remaining Useful Life (RUL), maintenance priorities, recommen
 Filter prediction results by maintenance priority to quickly identify aircraft engines requiring immediate maintenance attention.
 
 
-<img width="1200" alt="Maintenance Priority Filtering" src="images/maintenance-priority-filtering.png">
+<img width="1470" height="956" alt="Screenshot 2026-12-03 at 8 31 22 PM" src="https://github.com/user-attachments/assets/98809357-e46c-4127-8ad0-efdf23cca1e5" />
+
 ---
 
 # 🚀 Environment Setup
