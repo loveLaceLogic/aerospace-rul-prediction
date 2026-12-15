@@ -1,0 +1,72 @@
+{
+  "dataset": "NASA C-MAPSS FD001",
+  "source_repo": "https://github.com/loveLaceLogic/aerospace-rul-prediction",
+  "scenario_assumptions": {
+    "late_prediction_threshold_cycles": 20,
+    "late_prediction_rule": "predicted RUL - true RUL > 20 cycles",
+    "note": "Illustrative assumption, not derived from maintenance cost data. Late predictions are treated as costlier than early ones."
+  },
+  "model_metrics": {
+    "commit": "b072d636423015bdaf2444aac4ca9b5ee7fb3665",
+    "source_file": "outputs/results_fd001.json",
+    "evaluated_on": "FD001 test set (100 engines)",
+    "true_rul_capped_at": 130,
+    "results": {
+      "LSTM": {
+        "test_rmse": 17.21,
+        "test_nasa_score": 523.3,
+        "validation_rmse": 16.61,
+        "late_predictions_over_20_cycles": 20
+      },
+      "GRU": {
+        "test_rmse": 15.22,
+        "test_nasa_score": 517.9,
+        "validation_rmse": 14.25,
+        "late_predictions_over_20_cycles": 7
+      },
+      "SimpleRNN": {
+        "test_rmse": 16.19,
+        "test_nasa_score": 522.0,
+        "validation_rmse": 15.27,
+        "late_predictions_over_20_cycles": 12
+      },
+      "RandomForest": {
+        "test_rmse": 17.18,
+        "test_nasa_score": 753.7,
+        "validation_rmse": 18.42,
+        "late_predictions_over_20_cycles": 18
+      },
+      "LinearRegression": {
+        "test_rmse": 16.02,
+        "test_nasa_score": 466.2,
+        "validation_rmse": 19.08,
+        "late_predictions_over_20_cycles": 14
+      }
+    }
+  },
+  "alerts": {
+    "before": {
+      "commit": "67740e17a18984b82eac5409740256f5171aa9da",
+      "source_file": "outputs/maintenance_alerts.json",
+      "alert_count": 17731,
+      "distinct_asset_ids": 17731,
+      "real_engine_count": 100,
+      "high_priority_count": 15483,
+      "high_priority_percent": 87.3,
+      "one_alert_per_engine": false
+    },
+    "after": {
+      "commit": "b072d636423015bdaf2444aac4ca9b5ee7fb3665",
+      "source_file": "outputs/maintenance_alerts.json",
+      "alert_count": 100,
+      "distinct_asset_ids": 100,
+      "real_engine_count": 100,
+      "high_priority_count": 18,
+      "high_priority_percent": 18.0,
+      "one_alert_per_engine": true
+    },
+    "note": "Before: alerts came from the training file, one per 30-cycle window. After: alerts come from the test file, one per engine. The engines, models and priority cutoffs also changed, so compare the counting method, not the drop in HIGH alerts."
+  },
+  "before_model_metrics": null,
+  "before_model_metrics_note": "No model metrics file was saved at the before commit."
+}
