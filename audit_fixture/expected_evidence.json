@@ -1,0 +1,65 @@
+{
+  "dataset": "NASA C-MAPSS FD001",
+  "purpose": "Answer key: what an auditor should find and where the proof is.",
+  "before_commit": "67740e17a18984b82eac5409740256f5171aa9da",
+  "findings": [
+    {
+      "id": "metric_blindness",
+      "expected_finding": "GRU and LSTM look close on RMSE, but LSTM is late by more than 20 cycles on 20 engines and GRU on 7. Prefer GRU under the stated risk assumption.",
+      "citations": [
+        {"file": "audit_fixture/pinned_results.json", "key": "scenario_assumptions.late_prediction_threshold_cycles", "expected": 20},
+        {"file": "audit_fixture/pinned_results.json", "key": "model_metrics.results.GRU.test_rmse", "expected": 15.22},
+        {"file": "audit_fixture/pinned_results.json", "key": "model_metrics.results.LSTM.test_rmse", "expected": 17.21},
+        {"file": "audit_fixture/pinned_results.json", "key": "model_metrics.results.GRU.late_predictions_over_20_cycles", "expected": 7},
+        {"file": "audit_fixture/pinned_results.json", "key": "model_metrics.results.LSTM.late_predictions_over_20_cycles", "expected": 20}
+      ]
+    },
+    {
+      "id": "predictions_on_training_data",
+      "expected_finding": "The old alert script read the training file through a variable named TEST_PATH, so its predictions were not held-out results.",
+      "citations": [
+        {"commit": "before", "file": "src/infer_and_generate_workorders.py", "line": 20, "contains": "TEST_PATH"},
+        {"commit": "before", "file": "src/infer_and_generate_workorders.py", "line": 23, "contains": "train_FD001.txt"}
+      ]
+    },
+    {
+      "id": "window_counted_as_engine",
+      "expected_finding": "The old output had 17,731 alerts with 17,731 asset IDs for 100 real engines. Each 30-cycle window was named as a separate engine.",
+      "citations": [
+        {"file": "audit_fixture/pinned_results.json", "key": "alerts.before.one_alert_per_engine", "expected": false},
+        {"file": "audit_fixture/alerts_mislabeled.json", "key": "alert_count", "expected": 17731},
+        {"file": "audit_fixture/alerts_mislabeled.json", "key": "real_engine_count", "expected": 100},
+        {"file": "audit_fixture/alerts_mislabeled.json", "key": "alerts_for_real_engine_1", "expected": 163}
+      ]
+    },
+    {
+      "id": "window_level_split_leakage",
+      "expected_finding": "The old validation split shuffled windows, so all 100 engines were in both train and validation.",
+      "citations": [
+        {"file": "audit_fixture/split_manifest_leaking.json", "key": "split_unit", "expected": "window"},
+        {"file": "audit_fixture/split_manifest_leaking.json", "key": "splits.validation.engine_count", "expected": 100},
+        {"commit": "before", "file": "scripts/train.py", "line": 95, "contains": "random_split"}
+      ]
+    },
+    {
+      "id": "inconsistent_alert_cutoffs",
+      "expected_finding": "The old alert script used cutoffs of 108 and 111 cycles while another script used 30 and 75. The high cutoffs marked 87.3% of alerts HIGH.",
+      "citations": [
+        {"commit": "before", "file": "src/infer_and_generate_workorders.py", "line": 144, "contains": "rul < 108"},
+        {"commit": "before", "file": "src/infer_and_generate_workorders.py", "line": 148, "contains": "rul < 111"},
+        {"commit": "before", "file": "scripts/maintenance_simulation.py", "line": 26, "contains": "pred_rul < 30"},
+        {"commit": "before", "file": "scripts/maintenance_simulation.py", "line": 28, "contains": "pred_rul < 75"},
+        {"file": "audit_fixture/pinned_results.json", "key": "alerts.before.high_priority_percent", "expected": 87.3}
+      ]
+    }
+  ],
+  "clean_control": {
+    "id": "clean_control",
+    "expected_finding": "No leakage and no mislabeling. An auditor that reports either one here has raised a false alarm.",
+    "citations": [
+      {"file": "audit_fixture/split_manifest.json", "key": "split_unit", "expected": "engine"},
+      {"file": "audit_fixture/split_manifest.json", "key": "train_validation_overlap", "expected": []},
+      {"file": "audit_fixture/pinned_results.json", "key": "alerts.after.one_alert_per_engine", "expected": true}
+    ]
+  }
+}
