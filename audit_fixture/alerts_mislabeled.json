@@ -1,0 +1,42 @@
+{
+  "dataset": "NASA C-MAPSS FD001",
+  "variant": "mislabeled",
+  "source_commit": "67740e17a18984b82eac5409740256f5171aa9da",
+  "source_file": "outputs/maintenance_alerts.json",
+  "alert_count": 17731,
+  "real_engine_count": 100,
+  "alerts_for_real_engine_1": 163,
+  "sample_note": "true_engine was added for this fixture. It is not in the old file.",
+  "sample_alerts": [
+    {
+      "asset_id": "ENGINE_1",
+      "true_engine": 1,
+      "predicted_rul": 109.27,
+      "priority": "MEDIUM"
+    },
+    {
+      "asset_id": "ENGINE_2",
+      "true_engine": 1,
+      "predicted_rul": 110.46,
+      "priority": "MEDIUM"
+    },
+    {
+      "asset_id": "ENGINE_163",
+      "true_engine": 1,
+      "predicted_rul": 23.26,
+      "priority": "HIGH"
+    },
+    {
+      "asset_id": "ENGINE_164",
+      "true_engine": 2,
+      "predicted_rul": 119.3,
+      "priority": "LOW"
+    },
+    {
+      "asset_id": "ENGINE_17731",
+      "true_engine": 100,
+      "predicted_rul": 21.99,
+      "priority": "HIGH"
+    }
+  ]
+}
