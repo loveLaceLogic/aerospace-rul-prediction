@@ -167,7 +167,8 @@ if st.session_state.data is not None:
 
     st.dataframe(
         display_data,
-        use_container_width=True
+        use_container_width=True,
+        height=35*(len(display_data) +1) +3
     )
 
     st.subheader("Priority Summary")
