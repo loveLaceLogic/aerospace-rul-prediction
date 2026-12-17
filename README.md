@@ -237,7 +237,7 @@ Interactive Streamlit dashboard allowing users to select prediction models, gene
 Filter prediction results by maintenance priority to quickly identify aircraft engines requiring immediate maintenance attention.
 
 
-<img width="1470" height="956" alt="Screenshot 2026-12-03 at 8 31 22 PM" src="https://github.com/user-attachments/assets/98809357-e46c-4127-8ad0-efdf23cca1e5" />
+<img width="1470" alt="Dashboard filtered to HIGH priority engines" src="images/priority-filter-high.png" />
 
 ---
 
