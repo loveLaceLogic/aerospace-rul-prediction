@@ -81,7 +81,7 @@ This project uses the **FD001** subset: 100 training engines and 100 test engine
 - **Validation:** split **by engine** (80 train / 20 validation), so no engine appears on both sides
 - **Scaling:** fitted on training engines only, then reused for validation, test and inference
 - **Test:** each of the 100 test engines' last 30 cycles, compared with NASA's `RUL_FD001.txt`
-- **Metrics:** RMSE (cycles) and the asymmetric NASA/PHM08 score, which penalises late predictions more than early ones
+- - **Metrics:** RMSE (cycles) and the asymmetric NASA/PHM08 score, which penalises late predictions more than early ones. True RUL is capped at 130 for scoring, which affects 8 of the 100 test engines (GRU RMSE without the cap: 15.92)
 
 ---
 
@@ -184,7 +184,7 @@ The system generates:
 - Maintenance Category
 - Timestamped Prediction Results
 
-The dashboard allows side-by-side comparison of multiple machine learning and deep learning models.
+The dashboard lets users switch between machine learning and deep learning models to view each one's predictions.
 
 ---
 
@@ -194,7 +194,7 @@ The dashboard allows side-by-side comparison of multiple machine learning and de
 {
   "asset_id": "ENGINE_1",
   "cycles_observed": 31,
-  "predicted_rul": 112.4,
+  "predicted_rul": 119.06,
   "maintenance_type": "Predictive",
   "priority": "LOW",
   "recommended_action": "Continue monitoring",

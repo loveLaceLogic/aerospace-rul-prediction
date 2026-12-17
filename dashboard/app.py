@@ -55,9 +55,9 @@ if st.button("Run Prediction"):
 if st.session_state.data is not None:
 
     data = st.session_state.data.sort_values("predicted_rul")
-
+    model_used = data["model"].iloc[0]
     st.success(
-        f"{model_choice} prediction completed."
+        f"{model_used} prediction completed."
     )
 
     st.subheader("Fleet Overview")
@@ -122,7 +122,7 @@ if st.session_state.data is not None:
 
     col7.metric(
         "Model Used",
-        model_choice
+        model_used
     )
 
     st.subheader("Filter Results")
