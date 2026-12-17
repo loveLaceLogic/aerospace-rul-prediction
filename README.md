@@ -232,15 +232,6 @@ Interactive Streamlit dashboard allowing users to select prediction models, gene
 
 ---
 
-## 📈 Fleet Predictions
-
-Displays predicted Remaining Useful Life (RUL), maintenance priorities, recommended maintenance actions, and timestamped prediction results.
-
-<img width="1470" height="956" alt="LSTM" src="https://github.com/user-attachments/assets/dc55b4a5-6353-4031-baee-05b20c2d24f0" />
-
-
----
-
 ## 🚨 Maintenance Priority Filtering
 
 Filter prediction results by maintenance priority to quickly identify aircraft engines requiring immediate maintenance attention.
