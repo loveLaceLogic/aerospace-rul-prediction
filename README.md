@@ -114,7 +114,19 @@ FD001 test set, 100 engines. Lower is better.
 **Known limitations:** predictions are point estimates with no uncertainty interval; the model is trained on a single operating condition (FD001) and should not be trusted on FD002–FD004 without retraining; alert thresholds are illustrative, not derived from maintenance cost data.
 
 ---
+# 🔍 Audit Fixture
 
+The `audit_fixture/` folder is a small, reproducible test of whether an AI agent can catch evaluation mistakes in an RUL project. It uses real errors from this project's own history:
+
+- **Leaking split:** all 100 engines appeared in both train and validation
+- **Mislabeled alerts:** 17,731 asset IDs for 100 real engines
+- **Clean control:** the corrected version, to check for false alarms
+
+Check every piece of evidence with `python -m scripts.check_fixture`.
+
+Proposed as a scenario for IBM's open-source AssetOpsBench: [issue #753](https://github.com/ibm-opensource/AssetOpsBench/issues/753)
+
+---
 # 🏗️ System Architecture
 
 ```mermaid
