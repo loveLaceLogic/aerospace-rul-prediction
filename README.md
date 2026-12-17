@@ -81,7 +81,7 @@ This project uses the **FD001** subset: 100 training engines and 100 test engine
 - **Validation:** split **by engine** (80 train / 20 validation), so no engine appears on both sides
 - **Scaling:** fitted on training engines only, then reused for validation, test and inference
 - **Test:** each of the 100 test engines' last 30 cycles, compared with NASA's `RUL_FD001.txt`
-- - **Metrics:** RMSE (cycles) and the asymmetric NASA/PHM08 score, which penalises late predictions more than early ones. True RUL is capped at 130 for scoring, which affects 8 of the 100 test engines (GRU RMSE without the cap: 15.92)
+- **Metrics:** RMSE (cycles) and the asymmetric NASA/PHM08 score, which penalises late predictions more than early ones. True RUL is capped at 130 for scoring, which affects 8 of the 100 test engines (GRU RMSE without the cap: 15.92)
 
 ---
 
